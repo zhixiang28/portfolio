@@ -124,8 +124,10 @@ section.blk{padding-block:clamp(56px,9vh,100px);border-top:1px solid var(--line)
 .sv h3{font-size:24px}
 .sv p{margin:0;color:var(--fg2);font-size:15.5px}
 .sv .tools{font-family:var(--mono);font-size:12px;color:var(--fg2);letter-spacing:.02em}
-.sv .eg{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px}
-.sv .eg button{all:unset;cursor:pointer;font-size:14px;color:var(--glow);border-bottom:1px solid transparent}
+.sv .eg{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.sv .eg .lab{margin-bottom:2px;color:var(--fg2)}
+.sv .eg button{all:unset;cursor:pointer;font-size:14.5px;color:var(--glow);border-bottom:1px solid transparent}
+.sv .eg button::before{content:'\2192';margin-right:6px;opacity:.7}
 .sv .eg button:hover{border-color:var(--glow)}
 .sv .eg button:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
 .sv.main{border-color:rgba(63,208,224,.45)}
@@ -145,7 +147,8 @@ section.blk{padding-block:clamp(56px,9vh,100px);border-top:1px solid var(--line)
 .chip[aria-pressed="true"]{background:var(--glow);border-color:var(--glow);color:var(--glow-ink)}
 .chip:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
 .chip i{font-style:normal;opacity:.65;margin-left:6px;font-size:13px;font-family:var(--mono)}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;min-width:0;background:var(--hall2);border:1px solid var(--line);border-radius:8px;overflow:hidden;transition:border-color .2s,transform .2s}
 .card:hover{border-color:var(--glow);transform:translateY(-3px)}
 .card:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
@@ -154,9 +157,8 @@ section.blk{padding-block:clamp(56px,9vh,100px);border-top:1px solid var(--line)
 .cover img.contain{object-fit:contain}
 .cover.none{display:grid;place-items:center}
 .cover.none b{font-family:var(--head);font-size:26px;padding:6px 16px;border:1px solid var(--glow)}
-.card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px}
-.card h3{font-size:22px}
-.card p{margin:0;color:var(--fg2);font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card h3{font-size:20px;line-height:1.2}
 .empty{grid-column:1/-1;padding:40px;border:1px dashed var(--line);border-radius:8px;text-align:center;color:var(--fg2)}
 .morebtn{display:flex;justify-content:center;margin-top:26px}
 
@@ -260,18 +262,16 @@ dialog::backdrop{background:rgba(4,7,9,.8);backdrop-filter:blur(4px)}
   .ex{aspect-ratio:4/3}
   .stack{width:48%;left:10%;top:14%;--gap:56px}
   .tg{max-width:46%;padding:5px 8px}.tg span{font-size:12.5px}.tg b{font-size:10.5px}
-  .svc,.grid,.steps{grid-template-columns:minmax(0,1fr)}
+  .svc,.steps{grid-template-columns:minmax(0,1fr)}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .card .body{padding:9px 10px 11px}.card h3{font-size:16px}.card .lab{font-size:10px;letter-spacing:.06em}
+  .vid{font-size:11px}
   .sv .eg button{padding:6px 0}
   .contact{grid-template-columns:minmax(0,1fr)}.contact .ph{aspect-ratio:4/3;order:2}
   .contact .cta .btn{flex:1 1 auto;justify-content:center}
   .bar{padding-block:8px}
-  .bar .row{flex-wrap:nowrap;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
-    -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
-  .bar .row::-webkit-scrollbar{display:none}
-  .group{flex-wrap:nowrap;flex:0 0 auto}
-  .group+.group{border-left:1px solid var(--line);padding-left:8px;margin-left:2px}
   .group span.l{display:none}
-  .chip{min-height:40px;box-sizing:border-box;display:inline-flex;align-items:center;padding:0 14px;white-space:nowrap}
+  .chip{min-height:38px;box-sizing:border-box;display:inline-flex;align-items:center;padding:0 12px;white-space:nowrap;font-size:14.5px}
   .contact dd a{display:inline-block;padding:6px 0}
   .copy,.zoom{padding:8px 12px}
   /* project window fills the phone screen */
@@ -290,7 +290,7 @@ dialog::backdrop{background:rgba(4,7,9,.8);backdrop-filter:blur(4px)}
   .dnav button{font-size:16px;padding:10px 12px;min-height:44px}
 }
 @media (pointer:coarse){
-  .sv .eg{gap:2px 14px}.sv .eg button{padding:9px 0}
+  .sv .eg{gap:0}.sv .eg button{padding:7px 0}
   .chip{min-height:40px;box-sizing:border-box;display:inline-flex;align-items:center;padding:0 14px}
   .contact dd a{display:inline-block;padding:9px 0}
   .copy,.zoom{padding:8px 12px}
@@ -636,7 +636,7 @@ SVC.forEach(s=>{
   const c=el('div','sv rv'+(s.m?' main':''));
   c.innerHTML=`<div class="ic">${ICON[s.i]}</div>${s.s?`<span class="str${s.ai?' ai':''}">${s.s}</span>`:''}`;
   c.appendChild(el('h3',null,s.t));c.appendChild(el('p',null,s.d));c.appendChild(el('div','tools',s.tools));
-  const eg=el('div','eg');eg.appendChild(el('span','lab','See'));
+  const eg=el('div','eg');eg.appendChild(el('span','lab','Examples'));
   s.eg.map(byId).filter(Boolean).forEach(p=>{const b=el('button',null,p.t);b.type='button';b.onclick=()=>open(p.id,null,P);eg.appendChild(b)});
   c.appendChild(eg);$('#svc').appendChild(c);
 });
@@ -655,7 +655,7 @@ function mkChips(host,arr,get,cb,label){
   });
 }
 mkChips($('#fcat'),CATS,cats,v=>fcat=v,'Type');
-const LIMIT=9;
+const LIMIT=12;
 function render(){
   const g=$('#grid');g.textContent='';
   list=P.filter(p=>fcat==='All'||cats(p).includes(fcat));
@@ -669,7 +669,7 @@ function render(){
     else{cv.className='cover none';cv.appendChild(el('b',null,p.t))}
     if(p.vids)cv.appendChild(el('span','vid',p.vids>1?p.vids+' videos':'Video'));
     c.appendChild(cv);
-    const b=el('div','body');b.appendChild(el('span','lab',catL(p)));b.appendChild(el('h3',null,p.t));b.appendChild(el('p',null,p.d));c.appendChild(b);
+    const b=el('div','body');b.appendChild(el('span','lab',catL(p)));b.appendChild(el('h3',null,p.t));c.appendChild(b);
     c.onclick=()=>open(p.id,null,list);
     g.appendChild(c);
   });
